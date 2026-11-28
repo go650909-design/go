@@ -106,7 +106,7 @@ jobs:
               sig, name = m.groups()
               if name == 'convert': continue
               if name not in bodies and name not in {'initialize','setDebugMockEnabled','startRegistration','startUnregistration','onSetupChoiceChanged','refreshRegistrationState','recordCameraPermissionResult','stopSession','stopStreaming','stopDisplay','destroy'}: continue
-              body = bodies.get(name, '_lastError.value = disabled' if name in {'initialize','startRegistration','startUnregistration','setDebugMockEnabled'} else 'Unit')
+              body = bodies.get(name, 'run { _lastError.value = disabled }' if name in {'initialize','startRegistration','startUnregistration','setDebugMockEnabled'} else 'Unit')
               methods.append('    '+sig+' = '+body)
           imports = """package com.fersaiyan.cyanbridge.devices.metarayban
           import android.app.Activity
