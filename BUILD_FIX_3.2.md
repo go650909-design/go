@@ -1,0 +1,2 @@
+# 3.2 build fix
+Gradle 9.6.1 retained to avoid unverified compatibility changes. CI tries two official distribution endpoints, retries downloads, checks published SHA256, and invokes extracted Gradle directly. Local DNS failure remains unresolved; CI execution and APK generation are unverified. Existing SDK and Myvu requirements remain. Upload extracted project including .github to GitHub and run Gemini Glass Bridge APK.
