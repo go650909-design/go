@@ -21,14 +21,19 @@ jobs:
       META_GITHUB_TOKEN: ''
       GITHUB_TOKEN: ''
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Prepare preinstalled Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Install required SDK components
         shell: bash
         run: |
@@ -88,11 +93,11 @@ jobs:
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           "$signer" verify --verbose "$apk"
           mkdir -p dist
-          cp "$apk" dist/GeminiGlassBridge-3.2-arm64-debug.apk
+          cp "$apk" dist/GeminiGlassBridge-3.4-arm64-debug.apk
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: GeminiGlassBridge-3.2-APK
+          name: GeminiGlassBridge-3.4-APK
           path: dist/
           if-no-files-found: error
           retention-days: 7
